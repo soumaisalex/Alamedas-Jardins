@@ -182,8 +182,16 @@ body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--text-d
 .toast.show{transform:translateX(-50%) translateY(0);}
 
 /* ── CADASTRO / EDIÇÃO / ÍCONES ── */
-.site-credit{text-align:center;font-size:11px;color:var(--text-mid);opacity:.75;padding:18px 16px 4px;}
+.site-credit{text-align:center;font-size:11px;color:var(--text-mid);opacity:.75;padding:10px 16px 4px;}
 .site-credit a{color:var(--green-mid);font-weight:600;text-decoration:none;}
+.legal-short{text-align:center;font-size:11px;line-height:1.5;color:var(--text-mid);opacity:.8;padding:18px 22px 0;}
+.legal-short a{color:var(--green-mid);font-weight:600;}
+.legal-box{background:rgba(255,255,255,.06);border-radius:10px;padding:10px 12px;margin:2px 0 12px;font-size:11px;line-height:1.5;color:rgba(200,230,208,.85);text-align:left;opacity:1;}
+.legal-box a{color:var(--green-pale);font-weight:600;}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.4;color:var(--cream);margin:0 0 14px;cursor:pointer;}
+.aceite input{margin-top:2px;width:18px;height:18px;flex-shrink:0;accent-color:var(--green-light);}
+.legal-text h4{font-family:"Fraunces",serif;font-size:14px;color:var(--green-pale);margin:14px 0 4px;}
+.legal-text p{font-size:13px;line-height:1.55;color:var(--cream);}
 .signup-row{display:flex;justify-content:flex-end;gap:8px;padding:6px 16px 0;}
 .btn-signup-del{border-color:#c0564b;color:#a8433a;}
 .btn-signup{background:none;border:1.5px dashed var(--green-light);border-radius:50px;padding:7px 14px;font-family:"DM Sans",sans-serif;font-size:12px;font-weight:600;color:var(--green-mid);cursor:pointer;}
@@ -238,6 +246,7 @@ body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--text-d
     <h3>Nenhum resultado</h3>
     <p>Tente outro termo ou categoria</p>
   </div>
+  <div class="legal-short"></div>
   <div class="site-credit">Desenvolvido por <strong>Alex Passos</strong> · <a href="https://instagram.com/soumaisalex" target="_blank" rel="noopener">@soumaisalex</a></div>
 </div>
 
@@ -245,6 +254,7 @@ body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--text-d
 <div id="tab-documentos" class="page">
   <div class="sec-title">Documentos & <em>Links</em></div>
   <div class="docs-grid" id="docs-grid"></div>
+  <div class="legal-short"></div>
   <div class="site-credit">Desenvolvido por <strong>Alex Passos</strong> · <a href="https://instagram.com/soumaisalex" target="_blank" rel="noopener">@soumaisalex</a></div>
 </div>
 
@@ -330,6 +340,7 @@ body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--text-d
     <a class="contact-card" href="tel:99971-5058"><div class="contact-icon">🔐</div><div class="contact-info"><div class="contact-name">Portaria</div><div class="contact-num">99971-5058</div></div><div class="contact-arrow">›</div></a>
     <a class="contact-card" href="https://wa.me/5579996297570" target="_blank" rel="noopener"><div class="contact-icon">📊</div><div class="contact-info"><div class="contact-name">Moreira Contabilidade</div><div class="contact-num">79996-297570</div></div><div class="contact-arrow">›</div></a>
   </div>
+  <div class="legal-short"></div>
   <div class="site-credit">Desenvolvido por <strong>Alex Passos</strong> · <a href="https://instagram.com/soumaisalex" target="_blank" rel="noopener">@soumaisalex</a></div>
 </div>
 
@@ -341,6 +352,7 @@ body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--text-d
     <div class="no-avisos-icon">📭</div>
     <h3>Nenhum aviso no momento</h3>
   </div>
+  <div class="legal-short"></div>
   <div class="site-credit">Desenvolvido por <strong>Alex Passos</strong> · <a href="https://instagram.com/soumaisalex" target="_blank" rel="noopener">@soumaisalex</a></div>
 </div>
 
@@ -460,6 +472,8 @@ body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--text-d
     </div>
     <div class="field"><label>Bloco onde reside</label><select id="su-bloco"></select></div>
     <div class="field"><label>Observação (opcional)</label><input type="text" id="su-note" maxlength="160" placeholder="Ex: Atendo de segunda a sábado"></div>
+    <div class="legal-short legal-box"></div>
+    <label class="aceite"><input type="checkbox" id="su-aceite"><span>Declaro que as informações são verdadeiras, autorizo a divulgação do meu nome, telefone, categoria e bloco neste site e estou ciente de que não tenho vínculo com o condomínio nem com o responsável pelo site.</span></label>
     <input type="text" id="su-web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="modal-actions"><button class="btn-ghost" onclick="closeSignup()">Cancelar</button><button class="btn-add" id="su-btn" onclick="submitSignup()">Enviar</button></div>
   </div>
@@ -497,6 +511,28 @@ body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--text-d
     <div class="field"><label>Bloco onde reside</label><select id="e-bloco"></select></div>
     <div class="field"><label>Observação</label><input type="text" id="e-note" maxlength="160"></div>
     <div class="modal-actions"><button class="btn-ghost" onclick="closeEditProv()">Cancelar</button><button class="btn-add" onclick="saveEditProv()">Salvar</button></div>
+  </div>
+</div>
+
+<!-- MODAL: AVISO LEGAL -->
+<div class="modal-bg" id="legal-modal" onclick="if(event.target===this)closeLegal()">
+  <div class="modal-card legal-text">
+    <div class="form-title">📜 Aviso legal e isenção de responsabilidade</div>
+    <h4>1. Natureza do site</h4>
+    <p>Este site é uma iniciativa independente e particular, desenvolvida e mantida por Alex Passos. Ele não possui qualquer vínculo oficial, institucional, comercial ou contratual com o Condomínio Alamedas de Aracaju – Jardins, com sua administração, síndico ou conselho. O conteúdo aqui divulgado não representa posicionamento do condomínio.</p>
+    <h4>2. Prestadores de serviço</h4>
+    <p>Os prestadores listados cadastram-se por conta própria e são divulgados a título meramente informativo. Não existe qualquer vínculo empregatício, societário, de representação, parceria ou de outra natureza entre eles e o condomínio, nem entre eles e o responsável por este site. A presença de um prestador na lista não representa recomendação, indicação, certificação ou garantia de qualidade, idoneidade, preço, disponibilidade, habilitação técnica ou regularidade fiscal.</p>
+    <h4>3. Contratação por conta e risco do usuário</h4>
+    <p>Cabe exclusivamente ao morador ou usuário pesquisar, pedir orçamento, verificar referências e documentos e negociar diretamente com o prestador. O site não intermedeia nem participa de contratações, pagamentos ou da execução dos serviços. Por isso, o condomínio e o responsável pelo site não respondem por danos materiais, morais ou pessoais, serviços mal executados, descumprimento de prazos ou valores, ou quaisquer outros prejuízos decorrentes da relação entre usuário e prestador. Eventuais conflitos devem ser resolvidos diretamente entre as partes envolvidas.</p>
+    <h4>4. Informações fornecidas pelos próprios prestadores</h4>
+    <p>Os dados (nome, telefone, categoria, bloco e observações) são informados pelos próprios prestadores e podem estar incompletos ou desatualizados. A aprovação do cadastro serve apenas para organização da lista e não constitui verificação ou validação das informações.</p>
+    <h4>5. Dados pessoais</h4>
+    <p>Os dados são fornecidos voluntariamente pelo prestador, com a finalidade exclusiva de divulgação neste site. O prestador pode pedir a exclusão do seu cadastro a qualquer momento, pelo botão "Excluir cadastro".</p>
+    <h4>6. Links e canais externos</h4>
+    <p>O site pode conter links para serviços de terceiros (como WhatsApp e Instagram), sobre os quais não há controle nem responsabilidade.</p>
+    <h4>7. Disponibilidade</h4>
+    <p>O site é oferecido "no estado em que se encontra", sem garantia de funcionamento contínuo, e pode ser alterado ou encerrado a qualquer momento, sem aviso prévio.</p>
+    <div class="modal-actions" style="margin-top:16px;"><button class="btn-add" onclick="closeLegal()">Fechar</button></div>
   </div>
 </div>
 

@@ -92,7 +92,7 @@ export async function onRequest(context) {
           const n = Number(blocoRaw);
           if (Number.isInteger(n) && n >= 1 && n <= 26) { bloco = String(n); blocoOk = true; }
         }
-        if (!nome || !categoria || !blocoOk || telefone.length < 10 || telefone.length > 11) {
+        if (body.aceite !== true || !nome || !categoria || !blocoOk || telefone.length < 10 || telefone.length > 11) {
           return new Response(JSON.stringify({ success: false, error: 'invalido' }), { status: 400, headers });
         }
         const catOk = await sql`SELECT 1 FROM (SELECT category FROM providers WHERE status = 'aprovado' UNION SELECT category FROM category_icons) c WHERE c.category = ${categoria} LIMIT 1`;

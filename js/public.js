@@ -76,6 +76,14 @@ async function clearSearch(){
   await renderCards();
 }
 
+// ══════ AVISO LEGAL ══════
+const LEGAL_SHORT="Site independente, sem vínculo com o Condomínio Alamedas de Aracaju – Jardins. Os prestadores se cadastram por conta própria, não têm vínculo com o condomínio nem com o desenvolvedor, e sua divulgação não é recomendação ou garantia de serviço. A contratação é feita diretamente com o prestador, por conta e risco do contratante.";
+function fillLegal(){
+  document.querySelectorAll(".legal-short").forEach(el=>{el.innerHTML=LEGAL_SHORT+` <a href="#" onclick="openLegal();return false;">Aviso legal completo</a>`;});
+}
+function openLegal(){document.getElementById("legal-modal").classList.add("show");}
+function closeLegal(){document.getElementById("legal-modal").classList.remove("show");}
+
 // ══════ SELETOR DE CATEGORIA (busca + emoji) ══════
 const CP={};
 function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
@@ -107,6 +115,7 @@ async function openSignup(){
   cpInit("su",cats,"");
   const bl=document.getElementById("su-bloco");
   bl.innerHTML=blocoOptions(true);bl.value="";
+  document.getElementById("su-aceite").checked=false;
   document.getElementById("signup-modal").classList.add("show");
 }
 function closeSignup(){document.getElementById("signup-modal").classList.remove("show");}
@@ -119,9 +128,10 @@ async function submitSignup(){
   const website=document.getElementById("su-web").value;
   if(!name||!phone||!category||!bloco){showToast("⚠️ Preencha nome, telefone, categoria e bloco");return;}
   if(phone.length<10){showToast("⚠️ Telefone inválido");return;}
+  if(!document.getElementById("su-aceite").checked){showToast("⚠️ Aceite os termos para continuar");return;}
   const btn=document.getElementById("su-btn");btn.disabled=true;
   showToast("⏳ Enviando…");
-  const r=await dbSignup({name,phone,category,bloco,note,website});
+  const r=await dbSignup({name,phone,category,bloco,note,website,aceite:true});
   btn.disabled=false;
   if(r.success){
     ["su-name","su-phone","su-note"].forEach(id=>document.getElementById(id).value="");

@@ -72,7 +72,7 @@ async function dbSignup(o){
   try {
     const res = await fetch(`${API}?path=cadastro_prestador`, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nome: o.name, telefone: o.phone, categoria: o.category, note: o.note, bloco: o.bloco, website: o.website })
+      body: JSON.stringify({ nome: o.name, telefone: o.phone, categoria: o.category, note: o.note, bloco: o.bloco, website: o.website, aceite: o.aceite })
     });
     return await res.json();
   } catch(e) { return { success: false }; }
